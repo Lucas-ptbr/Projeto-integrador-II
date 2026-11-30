@@ -3,159 +3,192 @@ const SUPABASE_KEY = 'sb_publishable_Capr8UU6DwPd7MvOKKQfeQ_kk-7W7fX';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const XP_PER_LEVEL = 1000;
-const MAX_XP = 150;
+let dificuldadeSelecionada = 'Médio';
+let questions = [];
+let currentQuestionIndex = 0;
+let correctAnswers = 0;
+let xpGanhoNaSessao = 0;
+let bloqueadoParaClique = false;
 
-const QUESTIONS = [
-    {
-        q: "Qual técnica de estudo consiste em revisar o conteúdo em intervalos crescentes de tempo?",
-        options: ["Pomodoro", "Repetição Espaçada", "Mapa Mental", "Leitura Dinâmica"],
-        answer: 1
-    },
-    {
-        q: "A técnica Pomodoro tradicional sugere ciclos de estudo de quantos minutos?",
-        options: ["15 minutos", "25 minutos", "45 minutos", "60 minutos"],
-        answer: 1
-    },
-    {
-        q: "Qual destas práticas mais melhora a retenção de longo prazo?",
-        options: [
-            "Reler o material várias vezes",
-            "Grifar com marca-texto",
-            "Recuperação ativa (tentar lembrar sem olhar)",
-            "Ouvir música enquanto estuda"
-        ],
-        answer: 2
-    },
-    {
-        q: "O que é o efeito \"interleaving\" (intercalação) nos estudos?",
-        options: [
-            "Estudar um assunto por muitas horas seguidas",
-            "Misturar tópicos/disciplinas diferentes na mesma sessão",
-            "Estudar apenas de madrugada",
-            "Ignorar matérias difíceis"
-        ],
-        answer: 1
-    },
-    {
-        q: "Qual fator tem maior impacto comprovado no aprendizado e na consolidação da memória?",
-        options: ["Cafeína", "Sono de qualidade", "Estudar em silêncio absoluto", "Música clássica"],
-        answer: 1
-    }
-];
+lucide.createIcons();
 
-let current = 0;
-let score = 0;
-let answered = false;
-
-const questionEl = document.getElementById('question-text');
-const optionsEl = document.getElementById('options');
-const nextBtn = document.getElementById('next-btn');
-const progressLabel = document.getElementById('progress-label');
-const scoreLabel = document.getElementById('score-label');
-const quizBar = document.getElementById('quiz-bar');
-const quizCard = document.getElementById('quiz-card');
-const resultCard = document.getElementById('result-card');
-
-function renderQuestion() {
-    answered = false;
-    const item = QUESTIONS[current];
-    progressLabel.innerText = `Pergunta ${current + 1} de ${QUESTIONS.length}`;
-    scoreLabel.innerText = `${score} acerto${score === 1 ? '' : 's'}`;
-    quizBar.style.width = `${(current / QUESTIONS.length) * 100}%`;
-
-    questionEl.innerText = item.q;
-    optionsEl.innerHTML = '';
-
-    item.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = "w-full text-left bg-slate-950 hover:bg-slate-800 border-2 border-slate-800 hover:border-indigo-500 text-slate-200 font-semibold py-4 px-5 rounded-xl transition-all flex items-center gap-3";
-        btn.innerHTML = `
-            <span class="w-7 h-7 rounded-full border-2 border-slate-700 flex items-center justify-center text-xs font-bold text-slate-400">${String.fromCharCode(65 + idx)}</span>
-            <span>${opt}</span>
-        `;
-        btn.onclick = () => selectOption(idx, btn);
-        optionsEl.appendChild(btn);
-    });
-
-    nextBtn.classList.add('hidden');
-    lucide.createIcons();
-}
-
-function selectOption(idx, btn) {
-    if (answered) return;
-    answered = true;
-    const correct = QUESTIONS[current].answer;
-    const buttons = optionsEl.querySelectorAll('button');
-
-    buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === correct) {
-            b.className = "w-full text-left bg-emerald-500/10 border-2 border-emerald-500 text-emerald-300 font-semibold py-4 px-5 rounded-xl flex items-center gap-3";
-        } else if (i === idx) {
-            b.className = "w-full text-left bg-rose-500/10 border-2 border-rose-500 text-rose-300 font-semibold py-4 px-5 rounded-xl flex items-center gap-3";
-        } else {
-            b.className = "w-full text-left bg-slate-950 border-2 border-slate-800 text-slate-500 font-semibold py-4 px-5 rounded-xl flex items-center gap-3 opacity-60";
-        }
-    });
-
-    if (idx === correct) score++;
-    scoreLabel.innerText = `${score} acerto${score === 1 ? '' : 's'}`;
-    nextBtn.classList.remove('hidden');
-    nextBtn.innerText = current === QUESTIONS.length - 1 ? 'Ver Resultado' : 'Próxima';
-}
-
-nextBtn.onclick = () => {
-    current++;
-    if (current >= QUESTIONS.length) {
-        finishQuiz();
-    } else {
-        renderQuestion();
+// Verifica se o usuário está logado
+window.onload = function () {
+    const session = sessionStorage.getItem('active_session');
+    if (!session) {
+        window.location.href = 'login.html';
     }
 };
 
-function finishQuiz() {
-    quizCard.classList.add('hidden');
-    resultCard.classList.remove('hidden');
-    quizBar.style.width = '100%';
+window.selecionarTema = (tema) => {
+    document.getElementById('tema-input').value = tema;
+};
 
-    const xpEarned = Math.round((score / QUESTIONS.length) * MAX_XP);
-    document.getElementById('final-score').innerText = `${score} de ${QUESTIONS.length}`;
-    document.getElementById('xp-earned').innerText = xpEarned;
+window.selecionarDificuldade = (nivel, botao) => {
+    dificuldadeSelecionada = nivel;
+    document.querySelectorAll('.dif-btn').forEach(btn => {
+        btn.className = 'dif-btn p-4 rounded-xl bg-[#070B19] border border-slate-700 text-center transition';
+    });
+    botao.className = 'dif-btn p-4 rounded-xl bg-indigo-600/20 border-2 border-indigo-500 text-center transition';
+};
 
-    applyXP(xpEarned);
+window.iniciarQuizComIA = async () => {
+    const tema = document.getElementById('tema-input').value.trim() || 'Técnicas de Estudo';
+    const errorEl = document.getElementById('setup-error');
+
+    errorEl.classList.add('hidden');
+    document.getElementById('setup-screen').classList.add('hidden');
+    document.getElementById('loading-screen').classList.remove('hidden');
+
+    try {
+        const response = await fetch('/api/gerar-quiz', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                tema: tema,
+                dificuldade: dificuldadeSelecionada
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.perguntas || data.perguntas.length === 0) {
+            throw new Error(data.error || 'Não foi possível gerar as perguntas.');
+        }
+
+        questions = data.perguntas;
+        currentQuestionIndex = 0;
+        correctAnswers = 0;
+        xpGanhoNaSessao = 0;
+
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        renderQuestion();
+    } catch (err) {
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('setup-screen').classList.remove('hidden');
+        errorEl.innerText = 'Erro ao gerar quiz com IA: ' + err.message;
+        errorEl.classList.remove('hidden');
+    }
+};
+
+function renderQuestion() {
+    bloqueadoParaClique = false;
+    const q = questions[currentQuestionIndex];
+    const letras = ['A', 'B', 'C', 'D'];
+
+    document.getElementById('question-counter').innerText = `Pergunta ${currentQuestionIndex + 1} de ${questions.length}`;
+    document.getElementById('score-counter').innerText = `${correctAnswers} acertos`;
+    document.getElementById('xp-session-badge').innerText = `+${xpGanhoNaSessao} XP`;
+    document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+    document.getElementById('question-text').innerText = q.question;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    q.options.forEach((optionText, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left p-4 rounded-xl bg-[#070B19] border border-slate-800 hover:border-indigo-500 flex items-center gap-4 transition';
+        btn.innerHTML = `
+            <span class="w-8 h-8 rounded-full border border-slate-700 flex items-center justify-center text-xs font-bold text-slate-400 shrink-0">${letras[index]}</span>
+            <span class="font-medium text-slate-200">${optionText}</span>
+        `;
+        btn.onclick = () => selecionarResposta(index, btn);
+        container.appendChild(btn);
+    });
+}
+
+async function selecionarResposta(indiceEscolhido, botaoClicado) {
+    if (bloqueadoParaClique) return;
+    bloqueadoParaClique = true;
+
+    const q = questions[currentQuestionIndex];
+    const botoes = document.getElementById('options-container').children;
+
+    if (indiceEscolhido === q.answer) {
+        correctAnswers++;
+        xpGanhoNaSessao += Number(q.xp || 30);
+        botaoClicado.classList.remove('border-slate-800');
+        botaoClicado.classList.add('border-emerald-500', 'bg-emerald-500/10');
+    } else {
+        botaoClicado.classList.remove('border-slate-800');
+        botaoClicado.classList.add('border-rose-500', 'bg-rose-500/10');
+        // Mostra qual era a alternativa certa
+        if (botoes[q.answer]) {
+            botoes[q.answer].classList.remove('border-slate-800');
+            botoes[q.answer].classList.add('border-emerald-500', 'bg-emerald-500/10');
+        }
+    }
+
+    document.getElementById('score-counter').innerText = `${correctAnswers} acertos`;
+    document.getElementById('xp-session-badge').innerText = `+${xpGanhoNaSessao} XP`;
+
+    setTimeout(() => {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            renderQuestion();
+        } else {
+            finalizarQuizESalvarXP();
+        }
+    }, 900);
+}
+
+async function finalizarQuizESalvarXP() {
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+
+    const email = sessionStorage.getItem('active_session');
+    let xpFinal = xpGanhoNaSessao;
+    let textoBonus = '';
+
+    if (email) {
+        const { data: user } = await db
+            .from('usuarios')
+            .select('*')
+            .eq('email', email)
+            .single();
+
+        if (user) {
+            const hoje = new Date().toISOString().split('T')[0];
+            const ontem = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+
+            let novaOfensiva = user.streak || 0;
+            if (user.last_date === ontem) {
+                novaOfensiva += 1;
+            } else if (user.last_date !== hoje) {
+                novaOfensiva = 1;
+            }
+
+            // Dobra o XP se o usuário tiver mais de 1 dia de ofensiva
+            if (novaOfensiva > 1 && xpFinal > 0) {
+                xpFinal = xpFinal * 2;
+                textoBonus = `🔥 Bônus de Ofensiva (${novaOfensiva} dias): XP dobrado!`;
+            } else {
+                textoBonus = `Ofensiva atual: ${novaOfensiva} dia(s)`;
+            }
+
+            const novoXpTotal = (user.xp || 0) + xpFinal;
+            const novoNivel = Math.floor(novoXpTotal / XP_PER_LEVEL) + 1;
+
+            await db
+                .from('usuarios')
+                .update({
+                    xp: novoXpTotal,
+                    level: novoNivel,
+                    streak: novaOfensiva,
+                    last_date: hoje
+                })
+                .eq('email', email);
+        }
+    }
+
+    document.getElementById('result-summary').innerText = `Você acertou ${correctAnswers} de ${questions.length} perguntas (${dificuldadeSelecionada}).`;
+    document.getElementById('result-xp').innerText = `+${xpFinal} XP`;
+    document.getElementById('result-bonus').innerText = textoBonus;
     lucide.createIcons();
 }
 
-async function applyXP(xpEarned) {
-    const email = sessionStorage.getItem('active_session');
-    if (!email) return;
-
-    const { data: user, error } = await db
-        .from('usuarios')
-        .select('*')
-        .eq('email', email)
-        .single();
-
-    if (error || !user) return;
-
-    const today = new Date().toISOString().split('T')[0];
-    const yesterdayDate = new Date();
-    yesterdayDate.setDate(yesterdayDate.getDate() - 1);
-    const yesterday = yesterdayDate.toISOString().split('T')[0];
-
-    let newStreak = user.streak;
-    if (user.last_date !== today) {
-        newStreak = (user.last_date === yesterday) ? user.streak + 1 : 1;
-    }
-
-    const newXP = user.xp + xpEarned + (newStreak * 10);
-    const newLevel = Math.floor(newXP / XP_PER_LEVEL) + 1;
-
-    await db
-        .from('usuarios')
-        .update({ xp: newXP, level: newLevel, streak: newStreak, last_date: today })
-        .eq('email', email);
-}
-
-lucide.createIcons();
-renderQuestion();
+window.reiniciarSetup = () => {
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('setup-screen').classList.remove('hidden');
+};
