@@ -35,30 +35,47 @@ module.exports = async function handler(req, res) {
     - Todas as perguntas e opções devem estar em português do Brasil.
     `;
 
-    try {
-        const response = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
-            {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                })
+    // Lista de modelos: tenta o principal e, se estiver congestionado, passa para o alternativo
+    const modelos = ['gemini-3.8-flash', 'gemini-3.8-flash-lite'];
+    let ultimoErro = 'Serviço temporariamente ocupado.';
+
+    for (const modelo of modelos) {
+        for (let tentativa = 1; tentativa <= 2; tentativa++) {
+            try {
+                const response = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    const textoJson = data.candidates[0].content.parts[0].text;
+                    const perguntas = JSON.parse(textoJson);
+                    return res.status(200).json({ perguntas });
+                }
+
+                ultimoErro = data.error?.message || 'Erro na API do Gemini';
+
+                // Se não for erro de sobrecarga (503/429), não precisa repetir
+                if (response.status !== 503 && response.status !== 429) {
+                    break;
+                }
+
+                // Aguarda 1,5 segundo antes da nova tentativa
+                await new Promise(resolve => setTimeout(resolve, 1500));
+            } catch (error) {
+                ultimoErro = error.message;
             }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            return res.status(500).json({ error: data.error?.message || 'Erro na API do Gemini' });
         }
-
-        const textoJson = data.candidates[0].content.parts[0].text;
-        const perguntas = JSON.parse(textoJson);
-
-        return res.status(200).json({ perguntas });
-    } catch (error) {
-        return res.status(500).json({ error: 'Falha ao processar perguntas da IA: ' + error.message });
     }
+
+    return res.status(503).json({ error: ultimoErro });
 };
