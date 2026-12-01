@@ -133,3 +133,45 @@ window.logout = () => {
     document.getElementById('email').value = '';
     document.getElementById('password').value = '';
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Ano atual automático
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+
+  // 2. Botão de voltar ao topo
+  document.getElementById('back-to-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 3. Feedback da Newsletter
+  const form = document.getElementById('newsletter-form');
+  const emailInput = document.getElementById('email-input');
+  const formMessage = document.getElementById('form-message');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (emailInput.value.trim()) {
+      formMessage.style.color = '#7dd3fc';
+      formMessage.textContent = 'E-mail cadastrado com sucesso!';
+      emailInput.value = '';
+      setTimeout(() => { formMessage.textContent = ''; }, 4000);
+    }
+  });
+
+  // 4. Controle de velocidade da onda azul
+  const footer = document.getElementById('blue-footer');
+  const speedBtn = document.getElementById('speed-toggle');
+
+  const speeds = [
+    { label: 'Normal', time: '10s' },
+    { label: 'Rápida', time: '4s' },
+    { label: 'Suave', time: '20s' }
+  ];
+  let index = 0;
+
+  speedBtn.addEventListener('click', () => {
+    index = (index + 1) % speeds.length;
+    footer.style.animationDuration = speeds[index].time;
+    speedBtn.innerHTML = `<i class="fas fa-tachometer-alt"></i> Velocidade: ${speeds[index].label}`;
+  });
+});

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatos - SISTEMAALPHA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #07070c;
+      --bg-card: #0e0e18;
+      --bg-inner: #090910;
+      --border-color: #1f1c35;
+      --border-hover: #6d28d9;
+      --purple-primary: #8b5cf6;
+      --purple-light: #a78bfa;
+      --purple-bg: rgba(139, 92, 246, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .contatos-section {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    /* Cabeçalho */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
+    }
+
+    .header-info {
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      display: block;
+      color: var(--purple-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .section-desc strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Botão Editar Contatos */
+    .btn-edit {
+      background: rgba(30, 27, 56, 0.75);
+      border: 1px solid #372f6b;
+      color: #e2e8f0;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-edit:hover {
+      background: rgba(109, 40, 217, 0.28);
+      border-color: var(--purple-primary);
+      color: #ffffff;
+    }
+
+    .btn-edit.active {
+      background: #6d28d9;
+      border-color: #8b5cf6;
+      color: #ffffff;
+    }
+
+    /* Grid dos Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: 0 14px 35px -10px rgba(88, 28, 135, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .avatar-ei {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+
+    .avatar-lu {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    }
+
+    .avatar-ka {
+      background: linear-gradient(135deg, #2563eb, #6366f1);
+    }
+
+    .member-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .member-role {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--purple-light);
+    }
+
+    /* Caixa de E-mail */
+    .email-box {
+      background: var(--bg-inner);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .email-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .email-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1.3;
+    }
+
+    .btn-copy {
+      background: var(--purple-bg);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      color: #c4b5fd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: rgba(139, 92, 246, 0.28);
+      color: #ffffff;
+    }
+
+    .btn-copy.copied {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .email-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    /* Lista de Redes Sociais */
+    .social-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .social-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .icon-gh { color: #94a3b8; }
+    .icon-li { color: #38bdf8; }
+    .icon-dc { color: #818cf8; }
+
+    .social-platform {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .social-handle {
+      color: #f1f5f9;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    /* Estilo quando o modo de edição está ativo */
+    [contenteditable="true"] {
+      outline: 1px dashed var(--purple-primary);
+      background: rgba(139, 92, 246, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="contatos-section" id="contatos">
+    <!-- Cabeçalho da Secção -->
+    <div class="section-header">
+      <div class="header-info">
+        <span class="eyebrow">CANAIS DE COMUNICAÇÃO</span>
+        <h2 class="section-title">Entre em Contato Conosco</h2>
+        <p class="section-desc">
+          Fale diretamente com os desenvolvedores do <strong>SISTEMAALPHA</strong>, tire dúvidas sobre o 
+          <strong>Projeto Integrador</strong> ou envie sugestões para melhorar a plataforma.
+        </p>
+      </div>
+
+      
+    </div>
+
+    <!-- Cards dos Integrantes -->
+    <div class="cards-grid">
+      
+      <!-- Card Eiti -->
+      <article class="contact-card">
+        <div class="card-top">
+          <div class="avatar avatar-ei">EI</div>
+          <div>
+            <h3 class="member-name editable">Eiti</h3>
+            <p class="member-role editable">Front-end &amp; UI/UX • IFPR</p>
+          </div>
+        </div>
+
+        <div class="email-box">
+          <div class="email-header">
+            <span class="email-label">
+              <i class="fa-regular fa-envelope"></i>
+              E-MAIL<br>INSTITUCIONAL
+            </span>
+            <button class="btn-copy" onclick="copyEmail(this, 'email-eiti')">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <p class="email-value editable" id="email-eiti">20251ac0080051@estudantes.ifpr.edu.br</p>
+        </div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <i class="fa-brands fa-github social-icon icon-gh"></i>
+            <span class="social-platform">GitHub:</span>
+            <span class="social-handle editable">github.com/eiti-ifpr</span>
+          </li>
+        
+          <li class="social-item">
+            <i class="fa-brands fa-discord social-icon icon-dc"></i>
+            <span class="social-platform">Discord / IG:</span>
+            <span class="social-handle editable">@eiti.alpha</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Card Lucas -->
+      <article class="contact-card">
+        <div class="card-top">
+          <div class="avatar avatar-lu">LU</div>
+          <div>
+            <h3 class="member-name editable">Lucas</h3>
+            <p class="member-role editable">Lógica &amp; Sistemas • IFPR</p>
+          </div>
+        </div>
+
+        <div class="email-box">
+          <div class="email-header">
+            <span class="email-label">
+              <i class="fa-regular fa-envelope"></i>
+              E-MAIL<br>INSTITUCIONAL
+            </span>
+            <button class="btn-copy" onclick="copyEmail(this, 'email-lucas')">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <p class="email-value editable" id="email-lucas">20251ac0080051@estudantes.ifpr.edu.br</p>
+        </div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <i class="fa-brands fa-github social-icon icon-gh"></i>
+            <span class="social-platform">GitHub:</span>
+            <span class="social-handle editable">github.com/lucas-ifpr</span>
+          </li>
+        
+          <li class="social-item">
+            <i class="fa-brands fa-discord social-icon icon-dc"></i>
+            <span class="social-platform">Discord / IG:</span>
+            <span class="social-handle editable">@lucas.alpha</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Card Kayo -->
+      <article class="contact-card">
+        <div class="card-top">
+          <div class="avatar avatar-ka">KA</div>
+          <div>
+            <h3 class="member-name editable">Kayo</h3>
+            <p class="member-role editable">Pesquisa &amp; QA • IFPR</p>
+          </div>
+        </div>
+
+        <div class="email-box">
+          <div class="email-header">
+            <span class="email-label">
+              <i class="fa-regular fa-envelope"></i>
+              E-MAIL<br>INSTITUCIONAL
+            </span>
+            <button class="btn-copy" onclick="copyEmail(this, 'email-kayo')">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <p class="email-value editable" id="email-kayo">20251ac0080030@estudantes.ifpr.edu.br</p>
+        </div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <i class="fa-brands fa-github social-icon icon-gh"></i>
+            <span class="social-platform">GitHub:</span>
+            <span class="social-handle editable">github.com/kayo-ifpr</span>
+          </li>
+         
+          <li class="social-item">
+            <i class="fa-brands fa-discord social-icon icon-dc"></i>
+            <span class="social-platform">Discord / IG:</span>
+            <span class="social-handle editable">@kayo.alpha</span>
+          </li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <script>
+    // Copiar e-mail para a área de transferência
+    function copyEmail(button, elementId) {
+      const emailText = document.getElementById(elementId).innerText.trim();
+      navigator.clipboard.writeText(emailText).then(() => {
+        const originalHTML = button.innerHTML;
+        button.classList.add('copied');
+        button.innerHTML = '<i class="fa-solid fa-check"></i><span>Copiado!</span>';
+
+        setTimeout(() => {
+          button.classList.remove('copied');
+          button.innerHTML = originalHTML;
+        }, 2000);
+      });
+    }
+
+    // Alternar modo de edição dos contatos
+    let isEditing = false;
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('toggleEditBtn');
+      const editableFields = document.querySelectorAll('.editable');
+
+      editableFields.forEach(el => {
+        el.contentEditable = isEditing;
+      });
+
+      if (isEditing) {
+        btn.classList.add('active');
+        btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Salvar Contatos</span>';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<i class="fa-regular fa-address-card"></i><span>Editar Contatos</span>';
+      }
+    }
+  </script>
+
+</body>
+</html>

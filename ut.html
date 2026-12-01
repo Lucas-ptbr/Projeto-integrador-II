@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Sugestões</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #080d18, #101d35);
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background: #151f32;
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid #273751;
+  box-shadow: 0 15px 50px #0006;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  color: white;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+label, .section-title {
+  display: block;
+  color: #e2e8f0;
+  font-size: 14px;
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  background: #0d1728;
+  border: 1px solid #33445f;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px #3b82f622;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #64748b;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  background: #0d1728;
+  border: 1px solid #33445f;
+  border-radius: 10px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.option:hover {
+  border-color: #3b82f6;
+  background: #172944;
+}
+
+.option:has(input:checked) {
+  border-color: #3b82f6;
+  background: #1e3a5f;
+  color: white;
+}
+
+.option input {
+  width: auto;
+  accent-color: #3b82f6;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #2563eb55;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media(max-width: 480px) {
+  .container {
+    padding: 25px 20px;
+  }
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Central de Sugestões</h1>
+    <p>Sua opinião é importante! Escolha uma categoria e envie sua ideia.</p>
+  </div>
+
+  <form action="https://api.web3forms.com/submit" method="POST">
+
+    <input type="hidden" name="access_key"
+    value="7e6b7838-d243-45b5-996b-501be05513dc">
+
+    <div class="input-group">
+      <label for="name">Nome completo</label>
+      <input type="text" id="name" name="name"
+      placeholder="Digite seu nome" required>
+    </div>
+
+    <div class="input-group">
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email"
+      placeholder="seuemail@exemplo.com" required>
+    </div>
+
+    <div class="input-group">
+      <span class="section-title">Qual é o tipo da sua sugestão?</span>
+
+      <div class="options">
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Melhoria" required>
+          🚀 Melhoria
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Nova ideia">
+          💡 Nova ideia
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Problema">
+          ⚠️ Relatar problema
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Design">
+          🎨 Design e aparência
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Funcionalidade">
+          ⚙️ Nova funcionalidade
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Experiência">
+          ⭐ Experiência do usuário
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Conteúdo">
+          📚 Conteúdo
+        </label>
+
+        <label class="option">
+          <input type="radio" name="categoria" value="Outro">
+          📝 Outro
+        </label>
+
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label for="message">Descreva sua sugestão</label>
+      <textarea id="message" name="message"
+      placeholder="Conte sua ideia, sugestão ou problema..."
+      required></textarea>
+    </div>
+
+    <button type="submit">Enviar sugestão →</button>
+
+  </form>
+
+  <div class="footer">
+    © 2026 - Central de Sugestões
+  </div>
+
+</div>
+
+</body>
+</html>

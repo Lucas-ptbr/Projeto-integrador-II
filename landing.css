@@ -11,3 +11,200 @@ body {
 .hidden { 
     display: none !important; 
 }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content {
+  min-height: 75vh;
+  padding: 3rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* FOOTER INTEIRO COM DEGRADÊ ROXO, AZUL ESCURO E PRETO ANIMADO */
+.footer {
+  background: linear-gradient(-45deg, #030712, #0f172a, #31105c, #1e1b4b, #000000);
+  background-size: 400% 400%;
+  animation: blueWave 5s ease infinite;
+  color: #f3e8ff;
+  padding-top: 4rem;
+  box-shadow: 0 -4px 20px rgba(109, 40, 217, 0.25);
+}
+
+@keyframes blueWave {
+  0% {
+    background-position: 0% 30%;
+  }
+  50% {
+    background-position: 90% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 1.7rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3rem;
+}
+
+.footer-logo {
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-logo span {
+  color: #a855f7;
+}
+
+.footer-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #cbd5e1;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.7rem;
+}
+
+.footer-col ul li a {
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: #a855f7;
+  padding-left: 6px;
+}
+
+/* Ícones Sociais translúcidos */
+.social-links {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.social-links a:hover {
+  background-color: #a855f7;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* Formulário Newsletter */
+.newsletter-form {
+  display: flex;
+  margin-top: 1rem;
+  gap: 0.5rem;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background-color: rgba(3, 7, 18, 0.5);
+  color: #ffffff;
+  outline: none;
+}
+
+.newsletter-form input::placeholder {
+  color: #cbd5e1;
+}
+
+.newsletter-form input:focus {
+  border-color: #a855f7;
+  background-color: rgba(3, 7, 18, 0.8);
+}
+
+.submit-btn {
+  padding: 0.7rem 1.2rem;
+  background-color: #a855f7;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+  background-color: #9333ea;
+  transform: scale(1.03);
+}
+
+.form-message {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  min-height: 20px;
+}
+
+/* Barra Inferior semitransparente */
+.footer-bottom {
+  background-color: rgba(3, 7, 18, 0.75);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.footer-actions button {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease;
+}
+
+.footer-actions button:hover {
+  background-color: rgba(168, 85, 247, 0.25);
+}
